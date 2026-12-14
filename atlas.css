@@ -1,0 +1,787 @@
+@font-face {
+  font-family: "Mono Spatial";
+  src: url("fonts/MonoSpatial.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bank Printer";
+  src: url("fonts/f25_bank_printer/F25_Bank_Printer.otf") format("opentype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "body";
+  src: url("fonts/lt_superior/LTSuperior-LightItalic.ttf") format("truetype");
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-bottom: 65px;
+}
+
+body {
+  margin: 0;
+  background: white;
+  color: #131313;
+  font-family: "body", sans-serif;
+  font-size: 18px;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.16em;
+  text-decoration-thickness: 1px;
+}
+
+a:hover,
+a:focus-visible {
+  color: #aa3021;
+}
+
+header {
+  height: 160vh;
+  height: 160svh;
+}
+
+.opening {
+  height: calc(100vh - 50px);
+  height: calc(100svh - 50px);
+  position: sticky;
+  top: 0;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.doll {
+  width: 48%;
+  height: 92%;
+  position: absolute;
+  object-fit: contain;
+  transform: translateY(var(--y, 0)) scale(var(--zoom, 1));
+  opacity: var(--alpha, 1);
+}
+
+h1 {
+  font-size: 5.7vw;
+  line-height: 0.98;
+  letter-spacing: -0.068em;
+  font-weight: 400;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 3vw;
+  transform: translateY(var(--title, 0));
+}
+
+h1 span:last-child {
+  text-align: right;
+}
+
+.start {
+  position: absolute;
+  bottom: 12px;
+  left: 3vw;
+  text-decoration: none;
+  font-size: 25px;
+}
+
+nav {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 5;
+  background: white;
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 3vw, 48px);
+  padding: 14px 3vw calc(14px + env(safe-area-inset-bottom));
+  font:
+    15px/1.4 Arial,
+    sans-serif;
+  letter-spacing: 0;
+  border-top: 1px solid #ddd;
+}
+
+nav a {
+  text-decoration: none;
+}
+
+nav a:first-child {
+  margin-right: auto;
+}
+
+nav a:hover,
+nav a:focus-visible {
+  text-decoration: underline;
+}
+
+section {
+  max-width: 30em;
+  margin: auto;
+  padding: 14vh 24px;
+}
+
+#intro {
+  padding: 0 24px 22vh;
+}
+
+.lead,
+blockquote,
+h2 {
+  font-size: 1.5em;
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+  margin: 0;
+  font-weight: 400;
+}
+
+i {
+  font-style: normal;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 55% 45%;
+  padding: 0 4vw 12vh;
+}
+
+.art {
+  height: 92vh;
+  position: sticky;
+  top: 0;
+  display: grid;
+  align-items: center;
+}
+
+.art a {
+  display: grid;
+  text-align: center;
+  justify-items: center;
+  font-size: 14px;
+  letter-spacing: 0;
+  text-decoration: none;
+}
+
+.art a:hover span {
+  text-decoration: underline;
+}
+
+.art img {
+  grid-area: 1/1;
+  width: 100%;
+  max-height: 72vh;
+  object-fit: contain;
+  transform: translate(var(--dx, 0), var(--dy, 0));
+}
+
+.art img + img {
+  transform: translate(calc(-1 * var(--dx, 0px)), calc(-1 * var(--dy, 0px)));
+}
+
+.text {
+  max-width: 24em;
+  margin: auto;
+  padding: 17vh 2vw;
+}
+
+.text > * {
+  margin: 0 0 17vh;
+}
+
+.text h2 {
+  font-size: 1em;
+  margin-bottom: 1em;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.17em;
+}
+
+.text blockquote {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-style: italic;
+}
+
+li {
+  margin-bottom: 1em;
+}
+
+@media (max-width: 760px) {
+  h1 {
+    font-size: 10vw;
+    position: absolute;
+    top: 0;
+    margin: 0.55em 0;
+  }
+  .doll {
+    width: 94%;
+    height: 71%;
+    top: 23%;
+  }
+  nav {
+    font-size: 14px;
+    padding-inline: 16px;
+  }
+  .pair {
+    display: block;
+    padding: 0 0 15vh;
+  }
+  .art {
+    height: 37svh;
+    background: white;
+    z-index: 1;
+  }
+  .art img {
+    height: 30svh;
+  }
+  .text {
+    padding: 6vh 24px 12vh;
+    max-width: 30em;
+  }
+  .text > * {
+    margin-bottom: 13vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  header {
+    height: auto;
+  }
+  .art,
+  .opening {
+    position: relative;
+  }
+}
+
+.art,
+.art a {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.art img {
+  min-width: 0;
+  pointer-events: none;
+}
+
+/* All cutouts share the original artwork's coordinate system. */
+.opening h1 {
+  pointer-events: none;
+}
+
+.organ {
+  cursor: pointer;
+}
+
+.organ use {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s;
+}
+
+.organ path {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 12;
+  pointer-events: all;
+  stroke-linejoin: round;
+}
+
+.organ:is(:hover, :focus-visible, :active) use {
+  opacity: 1;
+  filter: brightness(1.16) saturate(1.25);
+}
+
+.organ:focus-visible path {
+  stroke: #142cff;
+}
+
+@media (pointer: coarse) {
+  .organ path {
+    stroke-width: 30;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .organ use {
+    transition: none;
+  }
+}
+
+.organ-title {
+  position: fixed;
+  z-index: 6;
+  pointer-events: none;
+  max-width: min(310px, calc(100vw - 24px));
+  background: #fff;
+  color: #131313;
+  border: 1px solid currentColor;
+  padding: 9px 13px;
+  font:
+    16px/1.25 "Helvetica Neue",
+    Arial,
+    sans-serif;
+  letter-spacing: -0.015em;
+}
+
+/* Outline the four cutouts while leaving the circuitry unframed. */
+.organ:not([href="#body"]):not(:focus-visible) > path {
+  stroke: #fff;
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Pivot each clipped layer and its outline around the organ on the 1500 × 2100 canvas. */
+.organ[href="#brain"] {
+  --pivot: 49% 16.5%;
+}
+
+.organ[href="#heart"] {
+  --pivot: 47% 41.5%;
+}
+
+.organ[href="#stomach"] {
+  --pivot: 47% 55%;
+}
+
+.organ[href="#consent"] {
+  --pivot: 64% 73%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .organ:not([href="#body"]) {
+    transform-box: view-box;
+    transform-origin: var(--pivot);
+    transition: transform 200ms ease-out;
+  }
+  .organ:not([href="#body"]):focus-visible {
+    transform: scale(1.12);
+  }
+  @media (hover: hover) {
+    .organ:not([href="#body"]):hover {
+      transform: scale(1.12);
+    }
+  }
+}
+
+.pair {
+  padding-bottom: 0;
+}
+
+article {
+  padding-bottom: 12vh;
+}
+
+.text > :last-child {
+  margin-bottom: 0;
+}
+
+.art img.plate {
+  transform: none;
+  height: 68vh;
+  object-fit: contain;
+}
+
+.art img.photo {
+  transform: translateY(var(--dy, 0));
+}
+
+@media (max-width: 760px) {
+  .pair .art {
+    position: relative;
+    height: auto;
+    padding: 4vh 0 1vh;
+  }
+  .pair .art img {
+    height: 36svh;
+  }
+  .pair .art img.plate {
+    height: auto;
+    max-height: 58svh;
+  }
+}
+
+.opening h1 small,
+.lead,
+h2 {
+  font-family: "Bank Printer", monospace;
+}
+
+.opening h1 {
+  font-family: "Mono Spatial", monospace;
+  letter-spacing: normal;
+  position: absolute;
+  top: 2.5svh;
+  margin: 0;
+  display: block;
+  text-align: center;
+  font-size: min(5.1vw, 10svh);
+  line-height: 1.05;
+  z-index: 1;
+}
+
+.opening h1 small {
+  display: block;
+  margin-top: 0.35em;
+  font-size: min(4vw, 3svh);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+
+.opening .doll {
+  width: 94%;
+  height: 79%;
+  top: 19%;
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .opening h1 {
+    font-size: min(8.5vw, 7svh);
+    text-wrap: balance;
+  }
+  .opening .doll {
+    top: 23%;
+    height: 73%;
+  }
+}
+
+/* One reading column and two independent image margins. */
+:root {
+  --column: min(54%, 900px);
+}
+
+main {
+  width: var(--column);
+  margin-inline: auto;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+main section,
+main #intro {
+  padding-inline: 0;
+}
+
+main .pair {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  gap: 5vh;
+}
+
+main .pair .text {
+  order: -1;
+  margin: 0 auto;
+  padding: 7vh 0 0;
+  max-width: 29em;
+}
+
+main .text > * {
+  margin-bottom: 6vh;
+}
+
+main .text > :last-child {
+  margin-bottom: 0;
+}
+
+main .pair .art {
+  position: relative;
+  height: auto;
+  padding: 0 0 6vh;
+  width: 100%;
+  overflow: clip;
+}
+
+main .art a {
+  row-gap: 2vh;
+}
+
+main .pair .art img {
+  height: auto;
+  max-height: 68svh;
+}
+
+ol {
+  padding: 0;
+  list-style-position: inside;
+}
+
+body {
+  position: relative;
+}
+
+.popup-field {
+  position: absolute;
+  inset: 0 0 calc(55px + env(safe-area-inset-bottom));
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 3;
+}
+
+.popup-slot {
+  position: absolute;
+  display: flex;
+  width: calc((100% - var(--column)) / 2 - 1vw);
+  height: 16svh;
+  top: calc(14svh + var(--row) * 10svh);
+}
+
+.popup-slot.left {
+  left: 0;
+}
+
+.popup-slot.right {
+  right: 0;
+}
+
+.popup-slot img {
+  object-fit: contain;
+  height: 100%;
+  opacity: 0;
+  animation: appear 68s ease-in-out both;
+}
+
+@keyframes appear {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  1.4%,
+  94% {
+    opacity: 0.5;
+  }
+}
+
+@media (max-width: 900px) {
+  :root {
+    --column: 64%;
+  }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --column: 73%;
+  }
+  main {
+    font-size: 17px;
+  }
+  .popup-slot {
+    top: calc(20svh + var(--row) * 10svh);
+    height: 14svh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .popup-field {
+    display: none;
+  }
+}
+
+@media (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .opening .doll {
+    translate: calc(var(--mx, 0) * 8px) calc(var(--my, 0) * 6px);
+  }
+  .popup-slot {
+    --depth: 0.65;
+    translate: calc(var(--mx, 0) * var(--depth) * 1vw) calc(var(--my, 0) * var(--depth) * 2vh);
+  }
+  .popup-slot:nth-child(3n) {
+    --depth: 1;
+  }
+  .popup-slot:nth-child(3n + 1) {
+    --depth: 0.4;
+  }
+}
+
+/* Finished diagram sequences */
+.illustrated {
+  display: grid;
+  gap: clamp(32px, 6vh, 86px);
+  padding-top: 7vh;
+}
+
+main .illustrated .text {
+  padding: 0;
+  margin: 0 auto;
+  max-width: 29em;
+}
+
+.illustrated .text > *:not(:last-child) {
+  margin-bottom: 1.3em;
+}
+
+.drawing {
+  width: 75%;
+  justify-self: center;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(8px, 1.4vw, 24px);
+  margin: 0;
+}
+
+.drawing a {
+  display: block;
+  cursor: zoom-in;
+}
+
+.drawing img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+#digestive-paragraph:empty {
+  min-height: 2em;
+}
+
+/* Keep the chapter crossing the reading line in focus. */
+@media screen {
+  main > .in-background:not(:has(:focus-visible)) {
+    opacity: 0.22;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  main > :is(article, section) {
+    transition: opacity 0.42s ease;
+  }
+}
+
+#stomach .drawing {
+  width: 56.25%;
+}
+
+/* Return to the opening collage */
+main .return-top {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0 auto;
+  font-size: 30px;
+  line-height: 1;
+  text-decoration: none;
+}
+
+main > section > .return-top {
+  margin-top: 1.5rem;
+}
+
+main .return-top:focus-visible {
+  outline: 2px solid currentColor;
+}
+
+/* Starmimidestino cursors */
+@media (any-pointer: fine) {
+  html,
+  body {
+    cursor: url("images/cursors/star-normal0.png") 0 0, auto;
+  }
+  a,
+  .organ,
+  .drawing a,
+  button {
+    cursor: url("images/cursors/star-link0.png") 9 11, pointer;
+  }
+}
+
+@media (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html,
+  body {
+    animation: star-Normal 0.666667s step-end infinite;
+  }
+
+  @keyframes star-Normal {
+    0% {
+      cursor: url("images/cursors/star-normal0.png") 0 0, auto;
+    }
+    50% {
+      cursor: url("images/cursors/star-normal1.png") 0 0, auto;
+    }
+  }
+  a,
+  .organ,
+  .drawing a,
+  button {
+    animation: star-Link 1.2s step-end infinite;
+  }
+
+  @keyframes star-Link {
+    0% {
+      cursor: url("images/cursors/star-link0.png") 9 11, pointer;
+    }
+    33.3333% {
+      cursor: url("images/cursors/star-link1.png") 9 11, pointer;
+    }
+    66.6667% {
+      cursor: url("images/cursors/star-link2.png") 9 11, pointer;
+    }
+  }
+}
+
+.cursor-spark {
+  position: fixed;
+  z-index: 10;
+  pointer-events: none;
+  background: currentColor;
+  clip-path: polygon(50% 0, 61% 37%, 100% 50%, 61% 63%, 50% 100%, 39% 63%, 0 50%, 39% 37%);
+}
+
+/* Keep a visible grip along the right edge. */
+html {
+  scrollbar-gutter: stable;
+}
+
+html::-webkit-scrollbar {
+  width: 18px;
+}
+
+html::-webkit-scrollbar-track {
+  background: #ffe6f3;
+  border-left: 1px solid #ff97cb;
+}
+
+html::-webkit-scrollbar-thumb {
+  min-height: 56px;
+  background: #f01886;
+  border: 2px solid #ffe6f3;
+  border-radius: 0;
+}
+
+html::-webkit-scrollbar-thumb:hover,
+html::-webkit-scrollbar-thumb:active {
+  background: #bf005d;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-color: #f01886 #ffe6f3;
+  }
+}
+
+/* Settle near chapter openings without forcing a full-page jump. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-snap-type: y proximity;
+  }
+
+  body > header,
+  main > article,
+  main > section {
+    scroll-snap-align: start;
+  }
+
+  main > #intro {
+    scroll-margin-top: 7vh;
+  }
+}
